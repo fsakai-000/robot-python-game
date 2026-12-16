@@ -6,6 +6,13 @@
 - player=(368,506)、enemy1=(394,450)。Rectは少し重なるが、STARTは接触未完成なのでgame_over=False、score0。敵3体は動く。合成画像ではなく実ゲームの描画結果。Slidevで4:3を保持し、速度比較の根拠にしない。
 - Rect図は共通TargetIconの実素材と透明余白を使う模式図。64×64は現行ゲーム内サイズ、図の倍率はページごとに明示する。
 
+## Month9-1 ゲームの状態
+
+- `month9-1-playing.png` と `month9-1-stopped.png` は未変更の `game1/lessons/month9-1/complete.py` を同じプレイで実行した800×600のSurface。Pygame 2.6.1、SDL dummy、乱数seed 514、操作なし。表示更新時の撮影だけをラッパーに追加。
+- プレイ中は敵1とプレイヤーが重なる5フレーム前。終了時は敵1と重なって `game_over=True` となり、フラッシュが終わった後の画面。スコアは両方0。
+
+## Month8-1 プレイ画面
+
 - 現行の`gameplay-64.png`：`game1/lessons/month8-1/start.py`を実行し、Pygameの画面Surfaceをそのまま保存した800×600の全景。
 - 取得条件：Pygame 2.6.1、SDL dummy描画／音声、乱数seed 1、110回目のdisplay.flip、入力なし。描画ロジックは変更せず、撮影用ラッパーで通常displayと待ち時間なしのClockを使用。
 - 初期値：player_speed=5、enemy_speed=4、player_size/enemy_size/item_size=64。原素材は共通assetsの32×32px、Pygameが64×64pxへscaleする。教材の対象iconは同じ素材を32px表示。
